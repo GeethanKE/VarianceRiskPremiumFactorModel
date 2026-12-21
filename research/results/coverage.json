@@ -1,0 +1,49 @@
+{
+  "equity_rows": 1014000,
+  "equity_dates": [
+    "1970-01-02",
+    "2026-02-20"
+  ],
+  "equity_names": 98,
+  "equity_sessions_in_overlap": 954,
+  "equity_missing_in_overlap": 0,
+  "option_rows": 3161661,
+  "option_dates": [
+    "2019-10-14",
+    "2023-07-28"
+  ],
+  "option_names": 3893,
+  "option_sessions": 938,
+  "no_iv_dates": [
+    "2019-11-11",
+    "2019-12-12",
+    "2019-12-13",
+    "2019-12-16",
+    "2019-12-17",
+    "2019-12-18",
+    "2019-12-19",
+    "2019-12-20",
+    "2020-10-12",
+    "2020-11-11",
+    "2021-10-26",
+    "2021-10-27",
+    "2021-10-28",
+    "2021-10-29",
+    "2021-11-01",
+    "2021-11-02"
+  ],
+  "no_iv_symbols": [
+    "BRK-B",
+    "LIN",
+    "META",
+    "RTX"
+  ],
+  "expected_pairs": 93492,
+  "missing_iv_pairs": 5669,
+  "invalid_iv_or_hv_pairs": 5,
+  "usable_pairs": 87818,
+  "usable_pairs_holdout": 36767,
+  "holdout_sessions": 394,
+  "holdout_signal_days": 394,
+  "usable_names_median": 94.0
+}

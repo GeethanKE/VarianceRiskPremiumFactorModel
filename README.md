@@ -2,6 +2,12 @@
 
 Live tick-by-tick variance risk premium model using Alpaca's free WebSocket API.
 
+## Historical research
+
+[Historical data, costs and SPX calibration](research/REPORT.md) · [Reproduction code](research/) · [Results](research/results/)
+
+On 393 held-out daily intervals the next-close quintile spread fell from 3.83% annualized gross to −4.89% net at 5 bp per dollar traded. The report separates this stock portfolio from an SPX weekly option interpolation experiment on 65 held-out quotes.
+
 ## Simulation results
 
 The [data pipeline](notebooks/01_data_pipeline.ipynb) generates 100 synthetic stocks over 300 months (January 2000 through December 2024, seed 42) and injects a decaying signal. These outputs measure recovery of that signal. They cannot establish profitability on market data.
