@@ -16,6 +16,39 @@ The [data pipeline](notebooks/01_data_pipeline.ipynb) generates 100 synthetic st
 
 The t-statistic applies to the regression slope. The portfolio summary precedes a failed CAPM cell, so no CAPM alpha is reported. The live Alpaca demo below uses a high–low variance proxy, not option-implied variance.
 
+## Walk-forward benchmark
+
+Monthly return RMSE in basis points, lower is better. A pooled linear regression on cross-sectional VRP rank and a pooled historical mean use the same expanding training sample. The first fit uses 60 signal–return pairs per stock. Each subsequent fit adds one month. The synthetic signal reaches zero at index 233.
+
+| Forecast sample | VRP rank | Historical mean |
+|---|---:|---:|
+| All 239 months (23,900 predictions) | 600.18 | 600.25 |
+| First 173 months | 599.75 | 599.97 |
+| Last 66 months, zero injected signal | 601.30 | 600.99 |
+
+The overall difference is just 0.07 bp. The regression underperformed after the injected signal disappeared. This is a simulation check, with no claim of statistical significance.
+
+### Reproduce with NumPy and pandas
+
+    import numpy as np
+    import pandas as pd
+    np.random.seed(42)
+    shape = (300, 100)
+    iv = abs(np.random.normal(.04, .012, shape))
+    rv = iv - np.random.normal(.005, .003, shape)
+    x = pd.DataFrame(iv-rv).rank(axis=1, pct=True).to_numpy() - .5
+    y = np.random.normal(.008, .06, shape)
+    for t in range(299):
+        y[t+1] += max(0, .5-.004*max(0,t-108))*x[t]*.02
+    errors = []
+    for t in range(60,299):
+        a, b = x[:t].ravel(), y[1:t+1].ravel()
+        slope = ((a-a.mean())*(b-b.mean())).mean()/a.var()
+        pred = b.mean()+slope*(x[t]-a.mean())
+        errors.append([((pred-y[t+1])**2).mean(), ((b.mean()-y[t+1])**2).mean()])
+    for block in [errors, errors[:173], errors[173:]]:
+        print(len(block), np.sqrt(np.mean(block,axis=0))*10000)
+
 ## Setup (one time)
 
 1. Sign up free at [alpaca.markets](https://alpaca.markets) → Paper Trading → Generate API Keys
