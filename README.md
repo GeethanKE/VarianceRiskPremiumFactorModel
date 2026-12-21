@@ -2,6 +2,20 @@
 
 Live tick-by-tick variance risk premium model using Alpaca's free WebSocket API.
 
+## Simulation results
+
+The [data pipeline](notebooks/01_data_pipeline.ipynb) generates 100 synthetic stocks over 300 months (January 2000 through December 2024, seed 42) and injects a decaying signal. These outputs measure recovery of that signal. They cannot establish profitability on market data.
+
+| Experiment | Saved result |
+|---|---:|
+| [Fama–MacBeth](notebooks/02_fama_macbeth.ipynb), 288 periods, Newey–West HAC with 6 lags | VRP slope 0.6180, t = 4.4171 |
+| [Value-weighted quintile spread](notebooks/03_portfolio_sorts.ipynb), annualized gross | 10.15% |
+| Annualized net spread with 5 bp cost setting | 8.55% |
+| Net Sharpe ratio | 0.6890 |
+| Net maximum drawdown | −33.36% |
+
+The t-statistic applies to the regression slope. The portfolio summary precedes a failed CAPM cell, so no CAPM alpha is reported. The live Alpaca demo below uses a high–low variance proxy, not option-implied variance.
+
 ## Setup (one time)
 
 1. Sign up free at [alpaca.markets](https://alpaca.markets) → Paper Trading → Generate API Keys
